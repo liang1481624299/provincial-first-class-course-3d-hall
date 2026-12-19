@@ -567,3 +567,38 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 站点入口（展厅右上角） ---------- */
+.hud-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-link {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  background: rgba(11, 13, 16, 0.4);
+  backdrop-filter: blur(8px);
+  transition: 0.2s;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+}
+
+.hud-link:hover {
+  border-color: var(--gold);
+  color: #fff;
+  background: rgba(201, 162, 39, 0.16);
+}
+
+@media (max-width: 720px) {
+  .hud-links .hud-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

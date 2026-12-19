@@ -1,0 +1,202 @@
+[
+ {
+  "group": "A听辨",
+  "num": "A01",
+  "title": "探清水河",
+  "genre": "小调",
+  "region": "北京",
+  "category": "民歌",
+  "hint": "叙事性小调，四句一段，讲一段京城旧事",
+  "file": "A01.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A02",
+  "title": "阿里郎",
+  "genre": "朝鲜族民谣",
+  "region": "吉林·朝鲜族",
+  "category": "民歌",
+  "hint": "三拍子摇曳感，典型朝鲜族抒情民谣",
+  "file": "A02.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A03",
+  "title": "丑末寅初",
+  "genre": "京韵大鼓",
+  "region": "北京",
+  "category": "说唱音乐",
+  "hint": "鼓板击节、三弦伴唱，刘宝全一脉的“刘派”唱腔",
+  "file": "A03.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A04",
+  "title": "空城计",
+  "genre": "京剧",
+  "region": "北京",
+  "category": "戏曲音乐",
+  "hint": "皮黄腔·西皮，老生唱段，诸葛亮城楼抚琴",
+  "file": "A04.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A05",
+  "title": "十面埋伏",
+  "genre": "琵琶独奏",
+  "region": "无锡派",
+  "category": "民族器乐·独奏",
+  "hint": "武曲，轮指与扫弦写垓下之战",
+  "file": "A05.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A06",
+  "title": "听松",
+  "genre": "二胡独奏",
+  "region": "江苏无锡",
+  "category": "民族器乐·独奏",
+  "hint": "阿炳（华彦钧）作，三段体，格调苍劲",
+  "file": "A06.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A07",
+  "title": "夜深沉",
+  "genre": "京胡独奏",
+  "region": "北京",
+  "category": "民族器乐·独奏",
+  "hint": "由京剧曲牌发展而成，京胡与鼓的对话",
+  "file": "A07.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A08",
+  "title": "步步高",
+  "genre": "广东音乐（丝竹合奏）",
+  "region": "广东",
+  "category": "民族器乐·合奏",
+  "hint": "吕文成作，轻快昂扬，高胡领奏",
+  "file": "A08.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A09",
+  "title": "百鸟朝凤",
+  "genre": "唢呐独奏",
+  "region": "山东·河南",
+  "category": "民族器乐·独奏",
+  "hint": "循环换气与模仿鸟鸣，唢呐代表曲目",
+  "file": "A09.mp3"
+ },
+ {
+  "group": "A听辨",
+  "num": "A10",
+  "title": "金蛇狂舞",
+  "genre": "民族管弦乐",
+  "region": "上海",
+  "category": "民族器乐·合奏",
+  "hint": "聂耳据《倒八板》改编，锣鼓与丝竹对答",
+  "file": "A10.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B01",
+  "title": "黄河船夫曲",
+  "genre": "劳动号子",
+  "region": "陕西",
+  "category": "民歌",
+  "hint": "一领众和，节奏随划桨起落",
+  "file": "B01.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B02",
+  "title": "槐花几时开",
+  "genre": "山歌",
+  "region": "四川",
+  "category": "民歌",
+  "hint": "晨雾山间的情歌，句尾拖腔悠长",
+  "file": "B02.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B03",
+  "title": "花木兰",
+  "genre": "豫剧",
+  "region": "河南",
+  "category": "戏曲音乐",
+  "hint": "梆子腔系统，常香玉一脉的豫东调",
+  "file": "B03.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B04",
+  "title": "贵妃醉酒",
+  "genre": "京剧",
+  "region": "北京",
+  "category": "戏曲音乐",
+  "hint": "梅派代表剧目，四平调唱腔婉转",
+  "file": "B04.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B05",
+  "title": "夕阳箫鼓",
+  "genre": "琵琶独奏",
+  "region": "传统文曲",
+  "category": "民族器乐·独奏",
+  "hint": "文曲，后改编为《春江花月夜》",
+  "file": "B05.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B06",
+  "title": "二泉映月",
+  "genre": "二胡独奏",
+  "region": "江苏无锡",
+  "category": "民族器乐·独奏",
+  "hint": "阿炳作，变奏体，如泣如诉",
+  "file": "B06.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B07",
+  "title": "大起板",
+  "genre": "板胡独奏",
+  "region": "河南",
+  "category": "民族器乐·独奏",
+  "hint": "河南曲子开场音乐，热烈火爆",
+  "file": "B07.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B08",
+  "title": "赛龙夺锦",
+  "genre": "广东音乐（丝竹合奏）",
+  "region": "广东",
+  "category": "民族器乐·合奏",
+  "hint": "何柳堂作，写端午龙舟竞渡",
+  "file": "B08.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B09",
+  "title": "森吉德玛",
+  "genre": "蒙古族民歌",
+  "region": "内蒙古",
+  "category": "民歌",
+  "hint": "长调色彩，旋律舒展，思念远方的人",
+  "file": "B09.mp3"
+ },
+ {
+  "group": "B听辨",
+  "num": "B10",
+  "title": "放风筝",
+  "genre": "河北小调",
+  "region": "河北",
+  "category": "民歌",
+  "hint": "小调结构规整，衬词活泼",
+  "file": "B10.mp3"
+ }
+]

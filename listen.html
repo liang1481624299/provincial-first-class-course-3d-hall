@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="description" content="《中国民族民间音乐概论》听辨训练 · 20 段曲目盲听与答案揭晓" />
+    <title>听辨训练 · 中国民族民间音乐概论</title>
+  </head>
+  <body>
+    <header class="site-bar">
+      <div class="site-brand">
+        <span class="site-seal">民音</span>
+        <span>
+          <strong>中国民族民间音乐概论 · 中国音乐史</strong>
+          <small>省一流课程 · 课程站点</small>
+        </span>
+      </div>
+      <nav class="site-nav">
+        <a href="./index.html">3D 展厅</a>
+        <a href="./learn.html">课程讲义</a>
+        <a href="./listen.html" class="is-active">听辨训练</a>
+        <a href="./library.html">资料库</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <h1>听辨训练</h1>
+        <p>
+          课程备好的 A、B 两组共 20 段音响。先盲听，判断体裁与乐种，再点“揭晓答案”对照。适合课前自测与期末听辨复习。
+        </p>
+        <div class="stat-row">
+          <span class="stat">20 段音响</span>
+          <span class="stat">A 组 10 · B 组 10</span>
+          <span class="stat">已揭晓 <b id="count">0</b> / 20</span>
+          <button class="btn" id="reveal-all" type="button">全部揭晓</button>
+        </div>
+      </div>
+
+      <div id="groups"></div>
+    </main>
+
+    <script type="module" src="/src/pages/listen.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="description" content="《中国民族民间音乐概论》《中国音乐史》课程讲义 · 按讲次逐页阅读" />
+    <title>课程讲义 · 中国民族民间音乐概论 / 中国音乐史</title>
+  </head>
+  <body>
+    <header class="site-bar">
+      <div class="site-brand">
+        <span class="site-seal">民音</span>
+        <span>
+          <strong>中国民族民间音乐概论 · 中国音乐史</strong>
+          <small>省一流课程 · 课程站点</small>
+        </span>
+      </div>
+      <nav class="site-nav">
+        <a href="./index.html">3D 展厅</a>
+        <a href="./learn.html" class="is-active">课程讲义</a>
+        <a href="./listen.html">听辨训练</a>
+        <a href="./library.html">资料库</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <h1>课程讲义</h1>
+        <p>两门课的课件原文，按授课讲次逐页整理。左侧选课与选讲，右侧即正文；地址栏可直接收藏某一讲。</p>
+        <div class="stat-row" id="stats"></div>
+      </div>
+
+      <div class="learn">
+        <aside class="side">
+          <div class="tabs" id="tabs"></div>
+          <div class="search-box">
+            <input id="q" type="search" placeholder="在本课程讲次中搜索…" autocomplete="off" />
+          </div>
+          <ul class="lecture-list" id="list"></ul>
+        </aside>
+
+        <article class="article" id="article">
+          <div class="empty">正在载入讲义…</div>
+        </article>
+      </div>
+    </main>
+
+    <script type="module" src="/src/pages/learn.js"></script>
+  </body>
+</html>

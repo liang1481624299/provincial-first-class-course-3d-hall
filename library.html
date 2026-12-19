@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="description" content="《中国民族民间音乐概论》资料库 · 1182 个项目正文与 58 篇长文检索" />
+    <title>资料库 · 中国民族民间音乐概论</title>
+  </head>
+  <body>
+    <header class="site-bar">
+      <div class="site-brand">
+        <span class="site-seal">民音</span>
+        <span>
+          <strong>中国民族民间音乐概论 · 中国音乐史</strong>
+          <small>省一流课程 · 课程站点</small>
+        </span>
+      </div>
+      <nav class="site-nav">
+        <a href="./index.html">3D 展厅</a>
+        <a href="./learn.html">课程讲义</a>
+        <a href="./listen.html">听辨训练</a>
+        <a href="./library.html" class="is-active">资料库</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <h1>资料库</h1>
+        <p>
+          国家级非遗名录里与音乐相关的项目正文（民歌、器乐、剧种、曲种、歌舞），以及调研、访谈、学术文章。讲课时要一个乐种的来历、流布、音乐特征，直接搜名字。
+        </p>
+        <div class="stat-row" id="stats"></div>
+      </div>
+
+      <div class="lib-toolbar">
+        <input id="q" type="search" placeholder="搜乐种、剧种、曲种名，或搜地名、关键词，例如：花儿 / 广东 / 板腔体" autocomplete="off" />
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="lib-body">
+        <div>
+          <div class="lib-list" id="list"></div>
+          <div style="margin-top:12px;display:flex;justify-content:center">
+            <button class="btn" id="more" type="button" hidden>加载更多</button>
+          </div>
+
+          <div id="articles" hidden>
+            <div id="article-list"></div>
+          </div>
+        </div>
+
+        <aside class="lib-detail" id="detail">
+          <div class="empty">左侧选一条，这里显示正文。</div>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="/src/pages/library.js"></script>
+  </body>
+</html>
