@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta
+      name="description"
+      content="省一流课程《中国民族民间音乐概论》沉浸式 3D 展厅 · 五大板块漫游讲解"
+    />
+    <title>中国民族民间音乐概论 · 沉浸式展厅</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+
+      <header class="hud hud-top">
+        <div class="brand">
+          <span class="brand-seal">民音</span>
+          <span class="brand-text">
+            <strong>中国民族民间音乐概论</strong>
+            <small>省一流课程 · 沉浸式展厅</small>
+          </span>
+        </div>
+        <button id="btn-guide" class="ghost-btn" type="button">操作说明</button>
+      </header>
+
+      <section id="card" class="card" hidden>
+        <button id="card-close" class="card-close" type="button" aria-label="关闭">×</button>
+        <p class="card-index"><span id="card-index-cn">壹</span></p>
+        <h2 id="card-title">民歌</h2>
+        <p id="card-subtitle" class="card-subtitle">FOLK SONG</p>
+        <ul id="card-points" class="card-points"></ul>
+        <div class="card-script">
+          <p id="card-script"></p>
+        </div>
+        <button id="card-play" class="primary-btn" type="button">▶ 播放讲解</button>
+      </section>
+
+      <nav id="nav" class="nav" aria-label="单元切换"></nav>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <div id="guide" class="guide" hidden>
+        <div class="guide-inner">
+          <h3>操作说明</h3>
+          <ul>
+            <li>点击底部单元按钮，镜头会飞到对应展区</li>
+            <li>点击展板可打开讲解卡片并播放音频</li>
+            <li>按住画面左右拖动，可小幅环视</li>
+            <li>键盘 1–5 切换单元，0 返回总览</li>
+          </ul>
+          <button id="guide-close" class="primary-btn" type="button">知道了</button>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <div class="loading-seal">民音</div>
+          <p>正在布展…</p>
+          <div class="loading-bar"><i></i></div>
+        </div>
+      </div>
+
+      <noscript>本页面需要启用 JavaScript 才能进入 3D 展厅。</noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
