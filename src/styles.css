@@ -202,7 +202,7 @@ body {
   right: 26px;
   top: 50%;
   width: 372px;
-  max-height: min(74vh, 640px);
+  max-height: min(72vh, 660px);
   transform: translateY(-50%) translateX(24px);
   opacity: 0;
   transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -526,7 +526,7 @@ body {
 
   .card-script p {
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -626,4 +626,108 @@ body {
   font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
+}
+
+/* —— 讲解卡：内容分层（作品 / 分段 / 考点 / 入口） —— */
+.card-body {
+  padding-right: 2px;
+}
+
+.card-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+.card-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.card-works li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: rgba(240, 236, 226, 0.9);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.card-works .work-note {
+  font-size: 10px;
+  color: rgba(220, 214, 200, 0.45);
+}
+
+.card-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 0 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.card-section h4,
+.card-exam h4 {
+  margin: 0 0 5px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  color: var(--accent, var(--gold));
+}
+
+.card-section p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.78;
+  color: rgba(232, 226, 214, 0.8);
+}
+
+.card-exam {
+  margin: 14px 0 12px;
+  padding: 12px 0 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  list-style: none;
+  padding-left: 0;
+}
+
+.card-exam li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(232, 226, 214, 0.74);
+}
+
+.card-exam li::before {
+  content: "？";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 10px;
+  color: var(--accent, var(--gold));
+  opacity: 0.8;
+}
+
+.card-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--accent, var(--gold));
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  padding-bottom: 2px;
+}
+
+.card-link:hover {
+  color: #fff;
 }

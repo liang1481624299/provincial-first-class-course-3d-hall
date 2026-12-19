@@ -153,6 +153,18 @@ async function boot() {
       a.name.localeCompare(b.name, 'zh')
   )
   state.articles = await artRes.json()
+
+  // 支持从展厅讲解卡直接带着分类跳进来，例如 library.html?cat=曲艺
+  const catParam = new URLSearchParams(location.search).get('cat')
+  if (catParam) {
+    if (catParam === '长文') {
+      state.cat = '长文'
+      state.mode = 'articles'
+    } else if (state.items.some((i) => i.cat === catParam)) {
+      state.cat = catParam
+    }
+  }
+
   renderStats()
   renderChips()
   render()

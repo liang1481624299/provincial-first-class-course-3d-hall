@@ -15,6 +15,11 @@ export class HallUI {
     this.cardTitle = document.querySelector('#card-title')
     this.cardSubtitle = document.querySelector('#card-subtitle')
     this.cardPoints = document.querySelector('#card-points')
+    this.cardWorks = document.querySelector('#card-works')
+    this.cardSections = document.querySelector('#card-sections')
+    this.cardExam = document.querySelector('#card-exam')
+    this.cardLink = document.querySelector('#card-link')
+    this.cardBody = this.card?.querySelector('.card-body')
     this.cardScript = document.querySelector('#card-script')
     this.cardPlay = document.querySelector('#card-play')
     this.cardClose = document.querySelector('#card-close')
@@ -104,6 +109,53 @@ export class HallUI {
       li.textContent = point
       this.cardPoints.appendChild(li)
     }
+
+    // 代表作品：一条一作品，右边挂体裁/地域
+    if (this.cardWorks) {
+      this.cardWorks.innerHTML = ''
+      for (const work of unit.works || []) {
+        const li = document.createElement('li')
+        li.innerHTML = `<span class="work-name">${work.name}</span><span class="work-note">${work.note}</span>`
+        this.cardWorks.appendChild(li)
+      }
+    }
+
+    // 三段展开：每段小标题 + 定义式说明
+    if (this.cardSections) {
+      this.cardSections.innerHTML = ''
+      for (const section of unit.sections || []) {
+        const box = document.createElement('div')
+        box.className = 'card-section'
+        box.innerHTML = `<h4>${section.h}</h4><p>${section.t}</p>`
+        this.cardSections.appendChild(box)
+      }
+    }
+
+    // 常见考点
+    if (this.cardExam) {
+      this.cardExam.innerHTML = ''
+      if ((unit.exam || []).length) {
+        const h = document.createElement('h4')
+        h.textContent = '常见考点'
+        this.cardExam.appendChild(h)
+        for (const item of unit.exam) {
+          const li = document.createElement('li')
+          li.textContent = item
+          this.cardExam.appendChild(li)
+        }
+      }
+    }
+
+    if (this.cardLink && unit.link) {
+      this.cardLink.textContent = `→ ${unit.link.label}`
+      this.cardLink.href = unit.link.href
+      this.cardLink.hidden = false
+    } else if (this.cardLink) {
+      this.cardLink.hidden = true
+    }
+
+    // 换单元时回到卡片顶部
+    if (this.cardBody) this.cardBody.scrollTop = 0
 
     this.card.style.setProperty('--accent', unit.accent)
     this.card.hidden = false
