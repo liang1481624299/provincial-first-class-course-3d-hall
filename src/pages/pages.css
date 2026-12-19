@@ -1,5 +1,11 @@
 /* 课程站点页面样式：以 sky 蓝为主色，紫/青仅作低剂量点缀 */
 
+/* 兜底：带 display 的容器被设置 hidden 时必须真正隐藏（如 .lib-list 切到长文 tab） */
+[hidden] {
+  display: none !important;
+}
+
+
 :root {
   --sky: #0ea5e9;
   --sky-deep: #0369a1;

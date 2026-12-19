@@ -1,3 +1,9 @@
+/* 兜底：带 display 的元素被加上 hidden 属性时必须真正隐藏，
+   否则 #guide（全屏 z-index 30）会盖住底部导航与展板点击 */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --ink: #0b0d10;
   --ink-soft: #14181e;
