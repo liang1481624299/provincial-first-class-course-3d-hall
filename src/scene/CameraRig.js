@@ -4,7 +4,7 @@ const V_FOV = 55
 const PANEL_W = 4.2
 const PANEL_H = 2.8
 const PANEL_CY = 2.62
-const OVERVIEW = { pos: [0, 5.25, 10.8], target: [0, 2.2, -4.4] }
+const OVERVIEW = { pos: [0, 4.9, 8.9], target: [0, 2.25, -4.2] }
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 

@@ -11,6 +11,19 @@ export class FreeLook {
     this.active = false
 
     this.controls = new OrbitControls(camera, canvas)
+    this.controls.autoRotate = false
+    this.controls.autoRotateSpeed = 0.22
+    this.idleMs = 4000
+    this.lastInput = 0
+
+    this.controls.addEventListener('start', () => {
+      this.controls.autoRotate = false
+      this.lastInput = performance.now()
+    })
+    this.controls.addEventListener('end', () => {
+      this.lastInput = performance.now()
+    })
+
     this.controls.enableDamping = true
     this.controls.dampingFactor = 0.06
     this.controls.rotateSpeed = 0.55
@@ -29,11 +42,14 @@ export class FreeLook {
     if (target) this.controls.target.copy(target)
     this.controls.enabled = true
     this.active = true
+    this.controls.autoRotate = true
+    this.lastInput = performance.now()
     this.controls.update()
   }
 
   exit() {
     this.controls.enabled = false
+    this.controls.autoRotate = false
     this.active = false
   }
 
@@ -44,7 +60,12 @@ export class FreeLook {
   }
 
   update() {
-    if (this.active) this.controls.update()
+    if (!this.active) return
+    // 手停下来几秒后恢复缓慢自转，模拟示例里的 autoRotate
+    if (!this.controls.autoRotate && performance.now() - this.lastInput > this.idleMs) {
+      this.controls.autoRotate = true
+    }
+    this.controls.update()
   }
 
   dispose() {

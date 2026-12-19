@@ -93,113 +93,117 @@ export function makeWallTexture() {
   return toTexture(canvas, { repeat: [4, 2] })
 }
 
-/** 展板纹理：水墨底 + 金色描边 + 竖排标题 + 知识点 */
+/**
+ * 展板纹理：深底 + 细金边 + 竖排标题 + 要点。
+ * 为了让近看能读，这里做了三件事：
+ *   1) 画布放大到 1536×1020，同样尺寸下文字有效像素翻倍；
+ *   2) 去掉大面积水墨晕染，只留极淡的色晕，避免吃掉文字对比；
+ *   3) 正文提到 38px、行高 58，颜色接近纯白（原来 24px / 0.86 透明度，远看就是一坨灰）。
+ */
 export function makePanelTexture(unit) {
-  const W = 1024
-  const H = 680
-  const { canvas, ctx } = make2d(W, H)
+  const W = 1536
+  const H = 1020
+  // 实际画布按 4/3 放大绘制，再整体缩放回逻辑坐标 —— 近距离也够锐
+  const S = 4 / 3
+  const { canvas, ctx } = make2d(Math.round(W * S), Math.round(H * S))
+  ctx.scale(S, S)
 
-  // 底色
+  // 底色：干净的深蓝黑，保证白字对比
   const bg = ctx.createLinearGradient(0, 0, W, H)
-  bg.addColorStop(0, '#0e1116')
-  bg.addColorStop(0.5, '#161a21')
-  bg.addColorStop(1, '#0b0e12')
+  bg.addColorStop(0, '#12161d')
+  bg.addColorStop(0.55, '#0e1218')
+  bg.addColorStop(1, '#0a0d11')
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
 
-  // 水墨晕染
-  for (let i = 0; i < 7; i += 1) {
-    const cx = Math.random() * W
-    const cy = Math.random() * H
-    const r = 160 + Math.random() * 260
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
-    g.addColorStop(0, `${unit.accent}22`)
+  // 只留两团极淡的色晕，当作展区色识别
+  for (const [cx, cy, r] of [[0.18, 0.2, 420], [0.85, 0.9, 380]]) {
+    const g = ctx.createRadialGradient(W * cx, H * cy, 0, W * cx, H * cy, r)
+    g.addColorStop(0, `${unit.accent}18`)
     g.addColorStop(1, `${unit.accent}00`)
     ctx.fillStyle = g
     ctx.beginPath()
-    ctx.arc(cx, cy, r, 0, Math.PI * 2)
+    ctx.arc(W * cx, H * cy, r, 0, Math.PI * 2)
     ctx.fill()
   }
-  seededNoise(ctx, W, H, 0.05, 9000)
+  seededNoise(ctx, W, H, 0.03, 6000)
 
   // 细金边
-  ctx.strokeStyle = 'rgba(201,162,39,0.55)'
-  ctx.lineWidth = 2
-  ctx.strokeRect(26.5, 26.5, W - 53, H - 53)
-  ctx.strokeStyle = 'rgba(201,162,39,0.22)'
-  ctx.lineWidth = 1
-  ctx.strokeRect(34.5, 34.5, W - 69, H - 69)
+  ctx.strokeStyle = 'rgba(201,162,39,0.5)'
+  ctx.lineWidth = 3
+  ctx.strokeRect(38, 38, W - 76, H - 76)
+  ctx.strokeStyle = 'rgba(201,162,39,0.18)'
+  ctx.lineWidth = 1.5
+  ctx.strokeRect(50, 50, W - 100, H - 100)
 
   // 左上角编号
-  ctx.fillStyle = unit.accent
-  ctx.font = `86px ${SERIF}`
   ctx.textBaseline = 'top'
-  ctx.fillText(unit.index, 70, 66)
+  ctx.fillStyle = unit.accent
+  ctx.font = `130px ${SERIF}`
+  ctx.fillText(unit.index, 104, 96)
 
-  // 编号下的短横线
-  ctx.fillStyle = 'rgba(201,162,39,0.6)'
-  ctx.fillRect(70, 172, 62, 3)
+  // 编号下的短横线 + 英文副题
+  ctx.fillStyle = 'rgba(201,162,39,0.65)'
+  ctx.fillRect(104, 258, 92, 4)
+  ctx.fillStyle = 'rgba(232,226,212,0.55)'
+  ctx.font = `26px "Helvetica Neue",Arial,sans-serif`
+  ctx.fillText(unit.subtitle, 104, 292)
 
-  // 英文副题
-  ctx.fillStyle = 'rgba(230,225,214,0.5)'
-  ctx.font = `20px "Helvetica Neue",Arial,sans-serif`
-  ctx.fillText(unit.subtitle, 70, 196)
-
-  // 竖排主标题
-  const titleSize = 72
+  // 竖排主标题（右侧）
+  const titleSize = 104
   ctx.font = `700 ${titleSize}px ${SERIF}`
-  ctx.fillStyle = '#efe7d6'
+  ctx.fillStyle = '#f7f2e6'
   ctx.textAlign = 'center'
-  const startY = 100
+  const titleX = W - 150
+  const startY = 132
   for (let i = 0; i < unit.title.length; i += 1) {
-    ctx.fillText(unit.title[i], W - 118, startY + i * (titleSize + 16))
+    ctx.fillText(unit.title[i], titleX, startY + i * (titleSize + 20))
   }
   ctx.textAlign = 'left'
 
-  // 知识点
-  ctx.font = `24px ${SERIF}`
-  let y = 300
-  const lineHeight = 38
-  const bodyMax = W - 320
+  // 要点：字更大、更白、行距更松
+  ctx.font = `38px ${SERIF}`
+  let y = 404
+  const lineHeight = 58
+  const bodyMax = W - 470
   for (const point of unit.points.slice(0, 4)) {
     ctx.fillStyle = unit.accent
     ctx.beginPath()
-    ctx.arc(74, y + 13, 3.4, 0, Math.PI * 2)
+    ctx.arc(110, y + 20, 5, 0, Math.PI * 2)
     ctx.fill()
 
-    ctx.fillStyle = 'rgba(235,230,220,0.86)'
-    const lines = wrapText(ctx, point, bodyMax)
-    for (const line of lines) {
-      ctx.fillText(line, 96, y)
+    ctx.fillStyle = 'rgba(245,242,234,0.95)'
+    for (const line of wrapText(ctx, point, bodyMax)) {
+      ctx.fillText(line, 140, y)
       y += lineHeight
     }
-    y += 8
+    y += 14
   }
 
   // 印章
-  const sealSize = 92
-  const sx = 74
-  const sy = H - sealSize - 62
+  const sealSize = 118
+  const sx = 108
+  const sy = H - sealSize - 92
   ctx.fillStyle = 'rgba(168,48,42,0.92)'
   ctx.fillRect(sx, sy, sealSize, sealSize)
   ctx.strokeStyle = 'rgba(255,255,255,0.75)'
-  ctx.lineWidth = 2
-  ctx.strokeRect(sx + 7, sy + 7, sealSize - 14, sealSize - 14)
+  ctx.lineWidth = 2.5
+  ctx.strokeRect(sx + 9, sy + 9, sealSize - 18, sealSize - 18)
   ctx.fillStyle = '#f6efe2'
-  ctx.font = `600 28px ${SERIF}`
+  ctx.font = `600 36px ${SERIF}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText('民', sx + sealSize / 2, sy + 32)
-  ctx.fillText('音', sx + sealSize / 2, sy + 64)
+  ctx.fillText('民', sx + sealSize / 2, sy + 40)
+  ctx.fillText('音', sx + sealSize / 2, sy + 80)
   ctx.textBaseline = 'top'
   ctx.textAlign = 'left'
 
   // 页脚
-  ctx.fillStyle = 'rgba(220,214,200,0.4)'
-  ctx.font = `19px ${SERIF}`
-  ctx.fillText('省一流课程 · 中国民族民间音乐概论', 196, H - 92)
+  ctx.fillStyle = 'rgba(220,214,200,0.42)'
+  ctx.font = `24px ${SERIF}`
+  ctx.fillText('省一流课程 · 中国民族民间音乐概论', 258, H - 128)
 
-  return toTexture(canvas)
+  return toTexture(canvas, { anisotropy: 16 })
 }
 
 /** 地面中心圆盘：回纹 + 课程名 */

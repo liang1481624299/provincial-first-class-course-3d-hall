@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { Avatar } from './Avatar.js'
+import { Symbol } from './Symbol.js'
 import {
   makeFloorTexture,
   makeWallTexture,
@@ -34,6 +35,9 @@ export class Hall {
     this.#buildShell()
     this.#buildLighting()
     this.#buildZones()
+
+    this.symbol = new Symbol()
+    this.group.add(this.symbol.group)
   }
 
   /* ---------- 建筑外壳 ---------- */
@@ -181,17 +185,14 @@ export class Hall {
       frame.position.set(0, PANEL_SIZE.cy, 0.07)
       zone.add(frame)
 
-      // 展板画面：emissive 交给 Bloom
+      // 展板画面：改用无光照材质 —— 画面颜色就是设计稿的颜色，
+      // 不会被灯光二次压暗、也不会被 Bloom 糊成一片（之前字发虚的主因）
       const panelTex = makePanelTexture(unit)
       const panel = new THREE.Mesh(
         new THREE.PlaneGeometry(PANEL_SIZE.w, PANEL_SIZE.h),
-        new THREE.MeshStandardMaterial({
+        new THREE.MeshBasicMaterial({
           map: panelTex,
-          emissive: 0xffffff,
-          emissiveMap: panelTex,
-          emissiveIntensity: 0.32,
-          roughness: 0.6,
-          metalness: 0.05,
+          toneMapped: true,
         }),
       )
       panel.position.set(0, PANEL_SIZE.cy, 0.15)
@@ -203,7 +204,7 @@ export class Hall {
       const strip = new THREE.Mesh(
         new THREE.BoxGeometry(3.2, 0.045, 0.05),
         new THREE.MeshBasicMaterial({
-          color: new THREE.Color(unit.accent).multiplyScalar(2.2),
+          color: new THREE.Color(unit.accent).multiplyScalar(1.6),
           toneMapped: false,
         }),
       )
@@ -290,6 +291,7 @@ export class Hall {
   /* ---------- 动画系统 ---------- */
 
   update(t) {
+    this.symbol?.update(t)
     for (const avatar of this.avatars) avatar.update(t)
     for (const zone of this.zones) {
       zone.orb.rotation.y = t * 0.5

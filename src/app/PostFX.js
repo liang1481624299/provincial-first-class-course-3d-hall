@@ -28,7 +28,7 @@ export class PostFX {
       this.composer = new EffectComposer(renderer)
       this.composer.addPass(new RenderPass(scene, camera))
 
-      this.bloom = new UnrealBloomPass(size, 0.62, 0.72, 0.78)
+      this.bloom = new UnrealBloomPass(size, 0.52, 0.6, 0.95)
       this.composer.addPass(this.bloom)
 
       this.fxaa = new ShaderPass(FXAAShader)
