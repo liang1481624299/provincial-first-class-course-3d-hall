@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="robots" content="noindex" />
+    <title>排队入场 · 中国民族民间音乐概论</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5e9'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E6%B0%91%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="queue">
+      <header class="queue-head">
+        <span class="seal">民音</span>
+        <div>
+          <strong>沉浸式 3D 展厅</strong>
+          <small>省一流课程 · 入场分流</small>
+        </div>
+      </header>
+
+      <section class="queue-body">
+        <p id="status" class="queue-status">正在校验入场队列…</p>
+
+        <div class="queue-count">
+          <span id="ahead">–</span>
+          <small>位在前面</small>
+        </div>
+
+        <div class="queue-bar"><i id="progress"></i></div>
+
+        <p class="queue-meta">预计等待 <b id="wait">—</b> · 队列每 <b id="interval">2.6</b> 秒放行一位</p>
+
+        <p id="hint" class="queue-hint">
+          高峰期多人同时拉取 60MB 场景与音频会让首屏明显变慢，先排队、按间隔放行，能保证每个人进来都顺畅。
+        </p>
+
+        <a id="skip" class="queue-skip" href="./hall.html" hidden>队列服务未响应，点此直接进入</a>
+
+        <p class="queue-note">
+          说明：当前排队由浏览器本地计数实现（同一浏览器多标签会真实依次放行）；
+          要让全班不同设备同时限流，需要接入一个服务端计数接口。
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/gate/queue.js"></script>
+  </body>
+</html>

@@ -10,7 +10,9 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
+        home: resolve(__dirname, 'index.html'),
+        hall: resolve(__dirname, 'hall.html'),
+        queue: resolve(__dirname, 'queue.html'),
         learn: resolve(__dirname, 'learn.html'),
         listen: resolve(__dirname, 'listen.html'),
         library: resolve(__dirname, 'library.html'),

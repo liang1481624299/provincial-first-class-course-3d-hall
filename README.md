@@ -14,7 +14,10 @@
 - **讲解卡与音频**：点展板打开右下角讲解卡，含四条知识点与讲解词；音频按 `public/audio/<unitId>.mp3` 约定加载，缺文件时自动回落到字幕，不报错、不卡死。
 - **移动端竖屏适配**：底部单排单元条，卡片改为底部抽屉，打开时镜头自动上移，让展板让出下半屏。
 - **零外部资源**：展板、地板、墙面、印章全部用 Canvas 程序化生成，首屏不需要等任何图片下载。
-- **深链**：`?unit=3` 直接进入戏曲音乐单元，方便按单元发链接给老师或评审。
+- **深链**：`hall.html?unit=3` 直接进入戏曲音乐单元，方便按单元发链接给老师或评审。
+- **后处理与材质**：ACES 色调映射 + UnrealBloom + FXAA，展板与金属漆面走 PBR（RoomEnvironment 环境贴图），吊灯与光球自带辉光。
+- **自由视角**：右上角切换 OrbitControls，可拖动旋转、滚轮缩放，按 F 或再点一次回到导览机位。
+- **参观说明**：首次打开和每次刷新都会弹出，点「开始参观」或 Esc 关闭。
 
 ![移动端预览](docs/preview-mobile.png)
 
@@ -25,7 +28,9 @@
 
 | 页面 | 路径 | 内容 |
 | --- | --- | --- |
-| 3D 展厅 | `index.html` | 五个板块漫游、讲解卡（原展厅） |
+| 首页 | `index.html` | 课程门面：两门课简介、内容规模、四个入口、当前入场通道状态 |
+| 3D 展厅 | `hall.html` | 五个板块漫游、讲解卡、自由视角（原展厅，从首页进） |
+| 入场排队 | `queue.html` | 高峰时段分流页，按间隔放行后再进厅 |
 | 课程讲义 | `learn.html` | 《中国民族民间音乐概论》8 讲 +《中国音乐史》32 讲，课件逐页正文，可搜、可深链 `#/lishi/9` |
 | 听辨训练 | `listen.html` | 课程自带的 A/B 两组 20 段音响，盲听后揭晓体裁、乐种与听辨要点 |
 | 资料库 | `library.html` | 1182 个音乐类非遗项目正文（约 91 万字）+ 58 篇调研/访谈/学术长文，全文检索 |
@@ -75,21 +80,44 @@ nginx 参考配置见 [`deploy/nginx.conf.example`](deploy/nginx.conf.example)�
 
 > 注意：服务器在境外时不需要 ICP 备案；若学校硬性要求备案域名，需要用学校已有备案域名开二级域名挂过来。
 
-## 目录结构
+## 代码架构
+
+按「App 主类 + 场景对象类 + UI 类」分层，three.js 与 DOM 互不越界：
 
 ```
 src/
-  main.js                 渲染器、交互拾取、深链
-  data/units.js           五大板块内容（知识点 + 讲解词）
-  scene/hall.js           展厅几何、展区布局、灯光
-  scene/avatar.js         低多边形虚拟讲解员
-  scene/cameraRig.js      机位、缓动飞行、拖动环视
-  scene/textures.js       Canvas 程序化贴图（展板 / 地板 / 墙面 / 印章）
-  ui/ui.js                导航、讲解卡、提示、加载
-  ui/audio.js             讲解音频控制器
+  main.js                 入口，只做 new HallApp().start()
+  app/
+    HallApp.js            主类：init → createScene → createHall → createPostFX → createUI → animate
+    PostFX.js             后处理链 RenderPass → UnrealBloom → FXAA → OutputPass（可 ?fx=0 关掉）
+    FreeLook.js           OrbitControls 封装，只在与导览互斥时接管相机
+  scene/
+    Hall.js               展厅几何、五块展板、灯光（PBR 材质 + 环境贴图）
+    CameraRig.js          机位补间飞行、拖动环视、宽高比自适应
+    Avatar.js             低多边形讲解员类（Group + update(t)）
+    atmosphere.js         手写 GLSL：浮尘粒子 + 环幕极光
+    textures.js           Canvas 程序化贴图（展板 / 地板 / 墙面 / 印章）
+  ui/
+    HallUI.js             导航、讲解卡、吐司、加载条
+    Narration.js          讲解音频控制器
+    Guide.js              参观说明弹层（每次进站/刷新都弹）
+  gate/
+    gate.js               入场闸门配置：高峰时段判断、本地队列游标
+    queue.js / queue.css  排队页逻辑与样式
+  home/
+    home.js / home.css    首页：读 meta.json 填数据、按高峰状态改写入口链接
+  pages/                  讲义 / 听辨 / 资料库三页
 public/audio/             讲解 MP3（按单元 id 命名）
 deploy/                   nginx 配置与部署脚本
 ```
+
+### 高峰排队是怎么实现的（以及它的边界）
+
+`src/gate/gate.js` 里定义了上课时段（周一至周五 08:20–11:50、周一三五 13:50–17:20）和放行间隔（2.6 秒一位）。
+命中高峰时，首页的「进入 3D 展厅」会改写成 `queue.html?to=hall.html`；排队页从 `localStorage` 取队列游标、往后顺延一个间隔，倒计时结束再跳转。
+
+**这是纯前端实现**：同一浏览器多标签会真实依次放行，但它看不到别的设备，因此不是真正的并发限流。
+真要扛住全班同时进站，需要把 `claimSlot()` 里的 `localStorage` 换成服务端计数器（一个返回 `nextSlot` 时间戳的小接口即可，KV/Redis/内存都行），页面文案与交互不用改。
 
 ## 讲解音频怎么接
 

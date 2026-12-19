@@ -375,7 +375,7 @@ body {
   background: rgba(4, 6, 8, 0.78);
   opacity: 0;
   transition: opacity 0.24s ease;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(3px);
   padding: 24px;
 }
 
@@ -576,6 +576,8 @@ body {
 
 /* ---------- 站点入口（展厅右上角） ---------- */
 .hud-links {
+  /* .hud-top 整体 pointer-events:none，链接容器必须显式接管点击 */
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -607,4 +609,21 @@ body {
     padding: 6px 10px;
     font-size: 12px;
   }
+}
+
+.ghost-btn.is-on {
+  border-color: var(--gold);
+  color: #1a1408;
+  background: linear-gradient(135deg, #e2c766, #c9a227);
+}
+
+.guide-tip {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
 }
