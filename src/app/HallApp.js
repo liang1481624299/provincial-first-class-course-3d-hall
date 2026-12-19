@@ -24,6 +24,11 @@ export class HallApp {
   }
 
   start() {
+    const params = new URLSearchParams(window.location.search)
+    // embed=1：给超星学习通这类内嵌 webview 用的轻量模式
+    this.embed = params.get('embed') === '1'
+    if (this.embed) document.body.classList.add('is-embed')
+
     this.init()
     this.createScene()
     this.createHall()
@@ -57,7 +62,7 @@ export class HallApp {
       throw err
     }
 
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    this.renderer.setPixelRatio(this.embed ? 1 : Math.min(window.devicePixelRatio || 1, 2))
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 0.95
@@ -91,7 +96,8 @@ export class HallApp {
   createPostFX() {
     const params = new URLSearchParams(window.location.search)
     this.postFX = new PostFX(this.renderer, this.scene, this.camera)
-    this.postFX.setEnabled(params.get('fx') !== '0')
+    // 内嵌窗口性能有限，默认关掉泛光与 FXAA
+    this.postFX.setEnabled(!this.embed && params.get('fx') !== '0')
   }
 
   createUI() {

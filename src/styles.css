@@ -731,3 +731,13 @@ body {
 .card-link:hover {
   color: #fff;
 }
+
+/* 内嵌模式（超星学习通 webview）：只保留展厅本身，隐掉站外入口 */
+body.is-embed .hud-link,
+body.is-embed .brand-text small {
+  display: none;
+}
+
+body.is-embed .card {
+  width: 340px;
+}
