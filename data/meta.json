@@ -1,0 +1,21 @@
+{
+ "courses": [
+  {
+   "id": "gailun",
+   "title": "中国民族民间音乐概论",
+   "lectures": 8,
+   "chars": 31464
+  },
+  {
+   "id": "lishi",
+   "title": "中国音乐史",
+   "lectures": 32,
+   "chars": 65438
+  }
+ ],
+ "library": 1182,
+ "library_chars": 908423,
+ "articles": 58,
+ "ear": 20,
+ "audio_mb": 58.3
+}

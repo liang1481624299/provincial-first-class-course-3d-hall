@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta
+      name="description"
+      content="省一流课程《中国民族民间音乐概论》沉浸式 3D 展厅 · 五大板块漫游讲解"
+    />
+    <title>沉浸式 3D 展厅 · 中国民族民间音乐概论</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5e9'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E6%B0%91%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/hall-5wa4ThFI.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-B9GuDmSt.js">
+    <link rel="stylesheet" crossorigin href="./assets/hall-D9EEm6O2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+
+      <header class="hud hud-top">
+        <div class="brand">
+          <span class="brand-seal">民音</span>
+          <span class="brand-text">
+            <strong>中国民族民间音乐概论</strong>
+            <small>省一流课程 · 沉浸式展厅</small>
+          </span>
+        </div>
+        <div class="hud-links">
+          <a class="hud-link" href="./index.html">首页</a>
+          <a class="hud-link" href="./learn.html">课程讲义</a>
+          <a class="hud-link" href="./listen.html">听辨训练</a>
+          <a class="hud-link" href="./library.html">资料库</a>
+          <button id="btn-freelook" class="ghost-btn" type="button">自由视角</button>
+          <button id="btn-guide" class="ghost-btn" type="button">操作说明</button>
+        </div>
+      </header>
+
+      <section id="card" class="card" hidden>
+        <button id="card-close" class="card-close" type="button" aria-label="关闭">×</button>
+        <p class="card-index"><span id="card-index-cn">壹</span></p>
+        <h2 id="card-title">民歌</h2>
+        <p id="card-subtitle" class="card-subtitle">FOLK SONG</p>
+        <div class="card-body">
+          <ul id="card-points" class="card-points"></ul>
+          <ul id="card-works" class="card-works"></ul>
+          <div id="card-sections" class="card-sections"></div>
+          <div class="card-script">
+            <p id="card-script"></p>
+          </div>
+          <div id="card-exam" class="card-exam"></div>
+          <a id="card-link" class="card-link" href="./library.html">资料库</a>
+        </div>
+        <button id="card-play" class="primary-btn" type="button">▶ 播放讲解</button>
+      </section>
+
+      <nav id="nav" class="nav" aria-label="单元切换"></nav>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <div id="guide" class="guide" hidden>
+        <div class="guide-inner">
+          <h3>参观说明</h3>
+          <ul>
+            <li>点底部单元按钮，镜头会飞到对应展区；点展板也能进</li>
+            <li>每块展板配一张讲解卡，点「播放讲解」听对应音频</li>
+            <li>按住画面左右拖动可小幅环视；键盘 1–5 切单元、0 回总览</li>
+            <li>点右上角「自由视角」可拖动旋转、滚轮缩放，再按 F 回导览</li>
+            <li>右上角还有课程讲义、听辨训练、资料库三个页面入口</li>
+          </ul>
+          <p class="guide-tip">高峰时段进站会先进排队页，避免多人同时加载卡顿。</p>
+          <button id="guide-close" class="primary-btn" type="button">开始参观</button>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <div class="loading-seal">民音</div>
+          <p>正在布展…</p>
+          <div class="loading-bar"><i></i></div>
+        </div>
+      </div>
+
+      <noscript>本页面需要启用 JavaScript 才能进入 3D 展厅。</noscript>
+    </div>
+  </body>
+</html>
